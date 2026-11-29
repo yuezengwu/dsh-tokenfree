@@ -146,3 +146,21 @@ test('native outer dispatch cannot bypass changed inner definitions or the searc
   await f.ask(a,'Use only the fixture transport');assert.deepEqual(denials,[true,true]);assert.equal(innerRuns,0);assert.equal(searchRuns,0)
  }finally{remove();await f.close()}
 })
+
+
+test('catalogue follows an Agent root registry and never falls through a retired root', async t => {
+ const f=await harness()
+ try {
+  if (typeof f.ctx.tools.getAll !== 'function') { t.skip('Legacy hosts use the scoped schema catalogue'); return }
+  const {NativeToolRegistry}=await import('@deepseek-ai/dsh-tool-registry-native')
+  const a=await f.create('registry-A'),b=await f.create('registry-B')
+  const root=new NativeToolRegistry()
+  root.register(definition('root_only','Only A can call this'))
+  const retire=a.ctx.tools.setRoot(root)
+  assert.equal(f.bridge.catalogue(a.id).find(tool=>tool.name==='root_only')?.description,'Only A can call this')
+  assert(!f.bridge.catalogue(b.id).some(tool=>tool.name==='root_only'))
+  retire()
+  assert.throws(()=>f.bridge.catalogue(a.id),/registry/i)
+  assert.doesNotThrow(()=>f.bridge.catalogue(b.id))
+ } finally { await f.close() }
+})

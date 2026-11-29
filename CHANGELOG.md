@@ -1,5 +1,10 @@
 # 变更记录
 
+## main：DSH 0.2.3-alpha.3 兼容（2026-11-29，未发布）
+
+- 协调新版 SDK、React 19 和原生工具注册表；保留旧 scoped schemas、React 18 及全部既有宿主。
+- 130 项离线检查、旧 rc.5 回归、固定源码与实际 npm CLI 的同包无密钥挂载见[兼容约定](COMPATIBILITY.md)。不新增真实账号自然 50% 验收；npm 0.2.0 / GitHub v0.2.0 的发行范围保留。
+
 ## Unreleased — main 兼容更新（2026-11-19）
 
 - 新增 DSH 0.2.2-rc.5，保留九个旧宿主与原生压缩接线；协调开发 SDK、peer、锁文件和精确源码矩阵。

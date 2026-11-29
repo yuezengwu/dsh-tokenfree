@@ -81,7 +81,7 @@ export function AccountSettings({ actions }: { actions: AccountActions }) {
   const [sessionId, setSessionId] = useState<string>()
   const [hostError, setHostError] = useState(false), [usageError, setUsageError] = useState(false)
   const [error, setError] = useState(''), [pending, setPending] = useState('')
-  const alive = useRef(false), busy = useRef(false), revision = useRef(0), actionSession = useRef<string>()
+  const alive = useRef(false), busy = useRef(false), revision = useRef(0), actionSession = useRef<string | undefined>(undefined)
   useEffect(() => {
     alive.current = true
     let disposed = false, timer: ReturnType<typeof setTimeout>, previousId: string | undefined

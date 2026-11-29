@@ -4,7 +4,7 @@
 
 每一步成功后才执行下一步；CLI 返回非零时停止并检查实际状态，不因后续命令成功掩盖前一步失败。
 
-当前 main 兼容记录见[兼容约定](COMPATIBILITY.md)。构建新版 alpha SDK 使用符合宿主要求的 Node；0.2.3-alpha.2 为 `^24.22.3 || >=26.13.1`。兼容代码合入、npm 发布与 GitHub Release 分别核验；本轮维护不创建版本或标签。
+当前 main 兼容记录见[兼容约定](COMPATIBILITY.md)。构建新版 alpha SDK 使用符合宿主要求的 Node；0.2.3-alpha.2 / alpha.3 为 `^24.22.3 || >=26.13.1`。兼容代码合入、npm 发布与 GitHub Release 分别核验；本轮维护不创建版本或标签。
 
 ## 1. 准备版本
 
