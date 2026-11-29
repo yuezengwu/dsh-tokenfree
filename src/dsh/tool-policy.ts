@@ -1,5 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { ToolSchema } from '@deepseek-ai/dsh-llm'
 import type { ToolExecution } from '@deepseek-ai/dsh-tools'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import { canonical } from '../core/codec.js'
@@ -24,7 +25,13 @@ export class ToolPolicyBridge {
   }
   catalogue(id: string, declared?: readonly Tool[]): Tool[] {
     const agent = this.agent(id), tools = agent.ctx.get('tools')!
-    const catalogue = tools.schemas(agent).map(schema => ({ ...schema, output: tools.get(schema.name, agent)?.output.schema }))
+    // Before composable registries the runtime projected its scoped definitions.
+    // New hosts expose the selected root's model-visible entries through getAll.
+    const legacy = tools as typeof tools & { schemas?: (agent: Agent) => ToolSchema[] }
+    const schemas = legacy.schemas ? legacy.schemas(agent) : tools.getAll(agent).map(({ name, description, parameters, deferLoading }) => ({
+      name, description, parameters, ...(deferLoading ? { deferLoading } : {}),
+    }))
+    const catalogue = schemas.map(schema => ({ ...schema, output: tools.get(schema.name, agent)?.output.schema }))
     for (const tool of declared ?? []) {
       const current = catalogue.find(x => x.name === tool.name)
       const wire = (value: Tool) => ({ name: value.name, description: value.description, parameters: value.parameters, ...(value.deferLoading ? { deferLoading: true } : {}) })
