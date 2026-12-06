@@ -1,4 +1,4 @@
-import { installNativeToolExecutor, executeNativeCall } from './helpers/native-plugins.mjs'
+import { installNativeSession, installNativeToolExecutor, executeNativeCall } from './helpers/native-plugins.mjs'
 import{test}from'node:test'
 import assert from'node:assert/strict'
 import{writeFile}from'node:fs/promises'
@@ -7,7 +7,7 @@ import{Context}from'@deepseek-ai/cordis'
 import AgentRegistry from'@deepseek-ai/dsh-agent'
 import AgentLoop from'@deepseek-ai/dsh-agent-loop'
 import LlmRuntime,{createUserMessage,ToolCallId}from'@deepseek-ai/dsh-llm'
-import SessionStore,{SessionId}from'@deepseek-ai/dsh-session'
+import {SessionId}from'@deepseek-ai/dsh-session'
 import SessionProjectionRegistry from'@deepseek-ai/dsh-session-projection'
 import SystemPrompt from'@deepseek-ai/dsh-system-prompt'
 import ToolRuntime,{defineTool}from'@deepseek-ai/dsh-tools'
@@ -20,7 +20,8 @@ const definition=(name=tool.name,description='Initial schema')=>defineTool({name
 const message=text=>createUserMessage({content:[{type:'text',text}],source:{kind:'user'}})
 async function harness(){
  const f=await setup(),ctx=new Context();let adapter
- for(const p of[SessionStore,AgentRegistry,LlmRuntime,SessionProjectionRegistry,ToolRuntime,SystemPrompt])await ctx.plugin(p)
+ await installNativeSession(ctx)
+ for(const p of[AgentRegistry,LlmRuntime,SessionProjectionRegistry,ToolRuntime,SystemPrompt])await ctx.plugin(p)
  await installNativeToolExecutor(ctx)
  ctx.on('session/flush',async session=>writeFile(join(f.home,session.id+'.json'),JSON.stringify(session.snapshotEvents())))
  const native=new DshBoundary(ctx,a=>adapter?.reconcile(a))

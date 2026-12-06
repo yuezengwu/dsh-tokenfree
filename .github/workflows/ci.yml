@@ -82,6 +82,8 @@ jobs:
             sha: 4b399c39a6d1479cd84ca591b4d7c88e24d38a96
           - version: 0.2.3-alpha.3
             sha: 841f76d3c51966375ebed9b25512ebce4ac02079
+          - version: 0.2.3-alpha.4
+            sha: da0d9842537f4ce472691d53ad9467eaa5a0b0a8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86

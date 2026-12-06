@@ -1,5 +1,7 @@
 # TokenFree 规格确认汇总
 
+2026-12-06：新增 DSH 0.2.3-alpha.4 的 Git main 兼容验证，保留 12 个既有宿主。隔离 SDK、源码与实发 CLI 的验收，及仍待实测的真实账号 50% 压缩见[兼容与验证边界](COMPATIBILITY.md)。
+
 2026-11-29：main 新增 DSH 0.2.3-alpha.3，保留十一个旧宿主。协调新版 SDK、React 19 与原生工具注册表，保留旧 scoped schemas 路径及 React 18；130 项离线检查、旧 rc.5 回归、同包固定源码和实际 npm CLI 无密钥挂载见[兼容约定](COMPATIBILITY.md)。npm 0.2.0 / GitHub v0.2.0 仍限原 rc.3；未新发布，真实账号自然达到 50% 压缩仍待验收。
 
 2026-11-23：main 新增 DSH 0.2.3-alpha.2，保留全部十个旧宿主。协调发布 SDK、129 项离线检查及同包固定源码原生挂载的证据见[兼容约定](COMPATIBILITY.md)；alpha.1 的原始 SDK 与 CLI 存在 vendor 导出不匹配，未纳入支持；Node 要求分别记录。npm 0.2.0 / GitHub v0.2.0 仍限原 rc.3，未新发布；真实账号自然达到 50% 的压缩仍待验收。
