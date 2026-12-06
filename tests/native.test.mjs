@@ -1,4 +1,4 @@
-import { installNativeToolExecutor } from './helpers/native-plugins.mjs'
+import { installNativeSession, installNativeToolExecutor } from './helpers/native-plugins.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { writeFile, readFile } from 'node:fs/promises'
@@ -7,7 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import AgentLoop from '@deepseek-ai/dsh-agent-loop'
 import LlmRuntime, { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
@@ -20,7 +20,8 @@ test('actual DSH AgentLoop persists two turns and reuses Web chat through public
   let adapter, flushes = 0
   const file = join(f.home, 'native-events.json')
   try {
-    for (const plugin of [SessionStore, AgentRegistry, LlmRuntime, SessionProjectionRegistry, ToolRuntime, SystemPrompt]) await ctx.plugin(plugin)
+    await installNativeSession(ctx)
+    for (const plugin of [AgentRegistry, LlmRuntime, SessionProjectionRegistry, ToolRuntime, SystemPrompt]) await ctx.plugin(plugin)
     await installNativeToolExecutor(ctx)
     // Test persistence listener: actual public flush must finish before the plugin confirms its cursor.
     ctx.on('session/flush', async session => { await writeFile(file, JSON.stringify(session.snapshotEvents())); flushes++ })

@@ -27,10 +27,14 @@ export class ToolPolicyBridge {
     const agent = this.agent(id), tools = agent.ctx.get('tools')!
     // Before composable registries the runtime projected its scoped definitions.
     // New hosts expose the selected root's model-visible entries through getAll.
-    const legacy = tools as typeof tools & { schemas?: (agent: Agent) => ToolSchema[] }
-    const schemas = legacy.schemas ? legacy.schemas(agent) : tools.getAll(agent).map(({ name, description, parameters, deferLoading }) => ({
+    const registry = tools as typeof tools & {
+      schemas?: (agent: Agent) => readonly ToolSchema[]
+      getAll?: (agent: Agent) => readonly ToolSchema[]
+    }
+    const schemas = registry.schemas ? registry.schemas(agent) : registry.getAll?.(agent).map(({ name, description, parameters, deferLoading }) => ({
       name, description, parameters, ...(deferLoading ? { deferLoading } : {}),
     }))
+    if (!schemas) throw new TokenFreeError('Native scoped tools are unavailable.', 'TOOL_BINDING')
     const catalogue = schemas.map(schema => ({ ...schema, output: tools.get(schema.name, agent)?.output.schema }))
     for (const tool of declared ?? []) {
       const current = catalogue.find(x => x.name === tool.name)

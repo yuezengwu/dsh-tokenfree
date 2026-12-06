@@ -1,4 +1,4 @@
-import { installNativeToolExecutor } from './helpers/native-plugins.mjs'
+import { installNativeSession, installNativeToolExecutor } from './helpers/native-plugins.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
@@ -7,12 +7,13 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import AgentLoop from '@deepseek-ai/dsh-agent-loop'
 import LlmRuntime, { LlmAdapter, createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import TokenMeter from '@deepseek-ai/dsh-token-meter'
 import BasicCompaction from '@deepseek-ai/dsh-compaction-basic'
+import compactionSdk from '@deepseek-ai/dsh-compaction-basic/package.json' with { type: 'json' }
 import Loader, { Group } from '@deepseek-ai/cordis-plugin-loader'
 import Presets from '@deepseek-ai/dsh-agent-preset-registry'
 import { DshBoundary } from '../lib/dsh/native.js'
@@ -57,7 +58,8 @@ async function harness({ auto = true, count = 500, shrinkFailure = false, preset
   f.web.usageValue = (body, editing) => editing ? 234 : body.chat_session_id === 'chat-1' ? count : 73
   f.web.answer = p => ({ protocol_version: 1, request_id: p.request_id, kind: 'final', text: 'Recorded OLD_FACT. ' + 'historical detail '.repeat(180) })
   f.web.summary = () => shrinkFailure ? 'not smaller '.repeat(10000) : '## Current Work\n- Preserve OLD_FACT.\n## Next Step\n- Answer the retained request.'
-  for (const plugin of [SessionStore, AgentRegistry, LlmRuntime, SessionProjectionRegistry, ToolRuntime, SystemPrompt, TokenMeter]) await ctx.plugin(plugin)
+  await installNativeSession(ctx)
+  for (const plugin of [AgentRegistry, LlmRuntime, SessionProjectionRegistry, ToolRuntime, SystemPrompt, TokenMeter]) await ctx.plugin(plugin)
   await installNativeToolExecutor(ctx)
   const disk = { fail: false }
   ctx.on('session/flush', async session => { if (disk.fail) throw new Error('fixture disk failure'); await writeFile(join(f.home, 'native.json'), JSON.stringify(session.snapshotEvents())) })
@@ -141,7 +143,10 @@ test('official 50 percent triggers real native checkpoint, summarizes precise pr
     const exact = JSON.parse(f.web.edits[0].prompt.split('DSH_COMPACTION_INPUT_JSON:\n')[1])
     assert.equal(JSON.stringify(exact).includes('RETAINED_TAIL_ONLY'), false)
     assert.ok(JSON.stringify(exact).includes('OLD_FACT'))
-    assert.match(exact.messages.at(-1).content[0].text, /compaction engine/)
+    const instruction = exact.messages.at(-1).content[0].text
+    assert.match(instruction, compactionSdk.version === '0.2.3-alpha.4'
+      ? /CONTEXT CHECKPOINT COMPACTION[\s\S]*do not call any tool/
+      : /compaction engine/)
     const summaries = events.filter(x => x.type === 'compaction/summary')
     assert.equal(summaries.length, 1)
     const checkpoint = events.find(x => x.type === 'user/message' && x.data.source.kind === 'compact-checkpoint')
