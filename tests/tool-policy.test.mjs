@@ -28,7 +28,7 @@ async function harness(){
  let bridge;let layer
  const load=async()=>{layer=await ctx.plugin(scope=>{bridge=new ToolPolicyBridge(scope,(id,op)=>adapter.toolCatalogueForCall(id,op))})};await load()
  adapter=new TokenFreeAdapter({sessionStoreId:'tool-policy'}, {store:f.store,native,credential:async()=>({token:'fixture-secret-token',accountId:'fixture-owner'}),client:(_,c)=>f.web.client(f.log,c.operationId),toolCatalogue:id=>bridge.catalogue(id),checkTools:(id,blocks,snapshot)=>bridge.check(id,blocks,snapshot)})
- ctx.llm.registerAdapter([PROVIDER],adapter);await ctx.plugin(AgentLoop,{agents:[]})
+ ctx.llm.registerAdapter([PROVIDER],adapter);await ctx.plugin(AgentLoop)
  const create=id=>ctx.agentLoop.create(SessionId(id),{provider:PROVIDER,model:MODEL})
  const ask=async(a,text)=>{a.followup(message(text));await a.whenIdle();await adapter.reconcile(a.id)}
  return{...f,ctx,adapter,get bridge(){return bridge},native,create,ask,unload:()=>layer.dispose(),reload:load,close:async()=>{await adapter.dispose();await ctx.fiber.dispose();await f.close()}}

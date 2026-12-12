@@ -33,7 +33,7 @@ test('actual DSH AgentLoop persists two turns and reuses Web chat through public
     adapter = new TokenFreeAdapter({ sessionStoreId: 'native-fixture' }, { store: f.store, native,
       credential: async () => ({ token: 'fixture-secret-token', accountId: 'fixture-owner' }), client: (_, context) => f.web.client(context.diagnostics, context.operationId) })
     ctx.llm.registerAdapter([PROVIDER], adapter)
-    await ctx.plugin(AgentLoop, { agents: [] })
+    await ctx.plugin(AgentLoop)
     const agent = await ctx.agentLoop.create(SessionId('native-session'), { provider: PROVIDER, model: MODEL })
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'first native turn' }], source: { kind: 'user' } }))
     await agent.whenIdle(); await adapter.reconcile()

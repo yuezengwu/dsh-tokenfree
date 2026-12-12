@@ -33,7 +33,7 @@ writeFileSync(guardFile, "globalThis.fetch = async () => { throw new Error('Netw
 writeFileSync(probeFile, `
 import { writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-export const inject = ['llm', 'agentLoop', 'tokenfree']
+export const inject = ['llm', 'agents', 'tokenfree']
 export function apply(ctx) {
   const timer = setTimeout(async () => {
     try {
@@ -42,7 +42,10 @@ export function apply(ctx) {
       ctx.on('llm/stream', () => { calls++; throw new Error('Model calls are forbidden in this probe') })
       assert(ctx.llm.listProviders().some(row => row.id === 'tokenfree-deepseek-web'))
       assert((await ctx.llm.listModels('tokenfree-deepseek-web')).some(row => row.id === 'web-default'))
-      const agent = await ctx.agentLoop.create('tokenfree-keyless-host-probe', { provider: 'tokenfree-deepseek-web', model: 'web-default' })
+      const { agent } = await ctx.agents.create({
+        sessionId: 'tokenfree-keyless-host-probe',
+        agentOptions: { provider: 'tokenfree-deepseek-web', model: 'web-default' },
+      })
       const engine = ctx.get('agentPresets')?.serviceFor(agent, 'compaction') ?? agent.ctx.get('compaction')
       assert.equal(engine?.constructor.name, 'TokenFreeCompactionEngine')
       assert.equal(engine.config.auto, true)
