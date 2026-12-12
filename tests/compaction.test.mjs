@@ -77,7 +77,7 @@ async function harness({ auto = true, count = 500, shrinkFailure = false, preset
   } else await ctx.plugin(BasicCompaction, { ...basic, auto })
   let compaction
   const main = await ctx.plugin(scope => { compaction = installCompaction(scope) })
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop)
   const create = async id => preset ? (await ctx.agents.create({ sessionId: SessionId(id), agentOptions: { provider: PROVIDER, model: MODEL },
     setup: async scope => { await ctx.agentPresets.mount(scope, 'standard') } })).agent
     : ctx.agentLoop.create(SessionId(id), { provider: PROVIDER, model: MODEL })
@@ -144,7 +144,7 @@ test('official 50 percent triggers real native checkpoint, summarizes precise pr
     assert.equal(JSON.stringify(exact).includes('RETAINED_TAIL_ONLY'), false)
     assert.ok(JSON.stringify(exact).includes('OLD_FACT'))
     const instruction = exact.messages.at(-1).content[0].text
-    assert.match(instruction, compactionSdk.version === '0.2.3-alpha.4'
+    assert.match(instruction, ['0.2.3-alpha.4', '0.3.0-alpha.1'].includes(compactionSdk.version)
       ? /CONTEXT CHECKPOINT COMPACTION[\s\S]*do not call any tool/
       : /compaction engine/)
     const summaries = events.filter(x => x.type === 'compaction/summary')
