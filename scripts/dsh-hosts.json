@@ -1,5 +1,5 @@
 {
-  "developmentVersion": "0.3.0-alpha.1",
+  "developmentVersion": "0.3.0-rc.1",
   "hosts": [
     {
       "version": "0.2.1-rc.3",
@@ -71,6 +71,12 @@
     {
       "version": "0.3.0-alpha.1",
       "sha": "741a7ae1a55f760398cf93ae3fd9dbd97cb07e90",
+      "nativeToolExecutor": false,
+      "nativeToolRegistry": true
+    },
+    {
+      "version": "0.3.0-rc.1",
+      "sha": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
       "nativeToolExecutor": false,
       "nativeToolRegistry": true
     }
