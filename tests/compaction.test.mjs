@@ -144,7 +144,7 @@ test('official 50 percent triggers real native checkpoint, summarizes precise pr
     assert.equal(JSON.stringify(exact).includes('RETAINED_TAIL_ONLY'), false)
     assert.ok(JSON.stringify(exact).includes('OLD_FACT'))
     const instruction = exact.messages.at(-1).content[0].text
-    assert.match(instruction, ['0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1'].includes(compactionSdk.version)
+    assert.match(instruction, ['0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2'].includes(compactionSdk.version)
       ? /CONTEXT CHECKPOINT COMPACTION[\s\S]*do not call any tool/
       : /compaction engine/)
     const summaries = events.filter(x => x.type === 'compaction/summary')
