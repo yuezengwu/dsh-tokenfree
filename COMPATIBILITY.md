@@ -1,6 +1,10 @@
 # DSH 兼容与验证边界
 
-核对日期：2026-12-15。npm 发布版 `dsh-tokenfree@0.2.0` 及 GitHub v0.2.0 仍仅支持原 DSH `0.2.1-rc.3`。新增兼容属于 Git main，未发布新版本或标签。
+核对日期：2026-12-16。npm 发布版 `dsh-tokenfree@0.2.0` 及 GitHub v0.2.0 仍仅支持原 DSH `0.2.1-rc.3`。新增兼容属于 Git main，未发布新版本或标签。
+
+## 2026-12-16 Cordis 安装兼容
+
+全新安装 DSH 0.3.0-rc.2 时，CLI 解析 Cordis 4.2.1、Cosmokit 1.10.1、Schemastery 3.20.1，以及 Loader、Group、Include 1.2.1。主分支 tarball 在该 CLI 上通过隔离 Web 组合与 headless 原生挂载。将原 tarball 与 Cordis 4.2.1 放入同一个 npm 项目时会返回 ERESOLVE。TokenFree 将 Cordis 4.2.1 加入 peer，保留精确源码宿主和开发 SDK 的 4.2.0 锁定。
 
 ## 当前渠道与兼容验证（2026-12-15）
 
