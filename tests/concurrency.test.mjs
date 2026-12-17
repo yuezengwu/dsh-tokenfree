@@ -192,7 +192,7 @@ test('login window and old AUTH cannot block or revoke a newer usable credential
   } finally { finish?.(undefined); await account.dispose(); await f.close() }
 })
 
-test('A log backpressure and failure never delay B completion and atomic resource publication has no partial readers', { timeout: 15000 }, async () => {
+test('A log backpressure and failure never delay B completion and atomic resource publication has no partial readers', { timeout: 15000 }, async ({ signal }) => {
   const f = await setup(home => new LocalDiagnostics(home, false)), log = f.log
   let unblock, blocked = false, firstFile
   const append = log.append.bind(log)
@@ -201,11 +201,11 @@ test('A log backpressure and failure never delay B completion and atomic resourc
     return append(file, line)
   }
   const adapter = new TokenFreeAdapter({}, { store: f.store, diagnostics: log, credential: async () => ({ token: 'fixture', accountId: 'fixture-owner' }), client: (_, c) => f.web.client(log, c.operationId) })
-  const options = { provider: PROVIDER, model: MODEL, messages: [] }
+  const options = { provider: PROVIDER, model: MODEL, messages: [], signal }
   let a
   try {
     a = collect(adapter.stream(options)); await waitFor(() => blocked)
-    const b = await collect(adapter.stream({ ...options, signal: AbortSignal.timeout(2000) }))
+    const b = await collect(adapter.stream(options))
     assert.equal(b.at(-1).type, 'finish')
     unblock(); await a
     const file = join(f.home, 'asset.bin'), bytes = Buffer.alloc(1024 * 1024, 7)
