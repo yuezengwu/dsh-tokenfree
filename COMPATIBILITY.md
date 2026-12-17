@@ -8,6 +8,8 @@ CLI npm 为 `latest=next=0.3.0-rc.3`、`alpha=0.3.0-alpha.1`。store 独立为 `
 
 冻结安装、类型检查、130 项离线测试、构建、生产依赖审计和实际 tarball 检查通过。离线测试覆盖流式、取消、恢复、工具调用、会话隔离和合成计量触发的原生 checkpoint。固定源码构建通过 11 项任务。同一包在固定源码和实发 npm CLI 上通过隔离 Web 组合及 headless 原生挂载，确认提供方、模型、TokenFreeCompactionEngine、自动策略和零模型调用。真实账号自然达到 50% 的自动压缩、真实模型与 Chrome 登录仍待实测。
 
+Linux CI 首轮的诊断隔离用例触发测试内的 2 秒取消。用例改用外层截止时间，仍要求 B 在 A 日志恢复前完成。
+
 ## 2026-12-16 Cordis 安装兼容
 
 全新安装 DSH 0.3.0-rc.2 时，CLI 解析 Cordis 4.2.1、Cosmokit 1.10.1、Schemastery 3.20.1，以及 Loader、Group、Include 1.2.1。主分支 tarball 在该 CLI 上通过隔离 Web 组合与 headless 原生挂载。将原 tarball 与 Cordis 4.2.1 放入同一个 npm 项目时会返回 ERESOLVE。TokenFree 将 Cordis 4.2.1 加入 peer，保留精确源码宿主和开发 SDK 的 4.2.0 锁定。
