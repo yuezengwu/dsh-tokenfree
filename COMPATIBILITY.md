@@ -1,8 +1,16 @@
 # DSH 兼容与验证边界
 
-核对日期：2026-12-17。npm 发布版 `dsh-tokenfree@0.2.0` 及 GitHub v0.2.0 仍仅支持原 DSH `0.2.1-rc.3`。新增兼容属于 Git main，未发布新版本或标签。
+核对日期：2026-12-18。npm 发布版 `dsh-tokenfree@0.2.0` 及 GitHub v0.2.0 仍仅支持原 DSH `0.2.1-rc.3`。新增兼容属于 Git main，未发布新版本或标签。
 
-## 当前渠道与兼容验证（2026-12-17）
+## 当前渠道与兼容验证（2026-12-18）
+
+CLI npm 独立为 `latest=0.3.0-rc.3`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。store 独立为 `latest=0.1.2-alpha.2`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。 官方 tag 固定源码 `22a53e17f6b4c38096bfa655da76c46f2f9887b3`，保留此前 17 个宿主。开发 SDK 为 0.3.0-rc.4，搭配 Cordis 4.2.1 与 Loader、Group、Include 1.2.1。将 SDK 的 session projection cache 开发依赖固定到同版，避免 pnpm 自动选取旧 alpha peer。默认安装保留 `0.3.0-rc.3`，两个候选版本均需要 Node `^24.22.3 || >=26.13.1`。[官方发布](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)
+
+冻结安装、类型检查、130 项离线测试、构建、生产依赖审计及实际 tarball 检查通过。离线测试覆盖流式、取消/恢复、工具调用、会话隔离和合成 C/B 的压缩与 checkpoint。固定源码构建通过 11 项任务。同一包在固定源码和实发 CLI 均通过隔离 Web 配置组合和 headless 原生挂载，确认自动策略与零模型调用。真实账号自然达到 50% 的自动压缩和 Chrome 登录仍待实测。
+
+首轮离线验证发现压缩提示词断言的版本清单漏列 rc.4。补齐后仍检查原生摘要范围、checkpoint 与新 chat 承接。
+
+## 历史渠道与兼容验证（2026-12-17）
 
 CLI npm 为 `latest=next=0.3.0-rc.3`、`alpha=0.3.0-alpha.1`。store 独立为 `latest=0.1.2-alpha.2`、`next=0.3.0-rc.3`、`alpha=0.3.0-alpha.1`。 官方 tag 固定源码 `181d6850adc0aee018af2e4d66def7f42f23e3be`，保留此前 16 个宿主。开发 SDK 为 0.3.0-rc.3，搭配 Cordis 4.2.1 与 Loader、Group、Include 1.2.1。默认宿主需要 Node `^24.22.3 || >=26.13.1`。[官方发布](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3)
 
@@ -109,6 +117,7 @@ CLI npm `latest=next=0.2.2-rc.1`、`alpha=0.2.2-alpha.3`；store 独立 `latest=
 | 0.3.0-rc.1 | `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87` | 协调发布 SDK、130 项离线检查、同包隔离 Web 组合 / headless 原生挂载；Node ^24.22.3 或 >=26.13.1 |
 | 0.3.0-rc.2 | `3c8592f5417a5cb74e52832ac656260f3a3b58ee` | 协调发布 SDK、130 项离线检查、同包隔离 Web 组合 / headless 原生挂载；Node ^24.22.3 或 >=26.13.1 |
 | 0.3.0-rc.3 | `181d6850adc0aee018af2e4d66def7f42f23e3be` | 协调发布 SDK、130 项离线检查、同包隔离 Web 组合 / headless 原生挂载；Node ^24.22.3 或 >=26.13.1 |
+| 0.3.0-rc.4 | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` | 协调发布 SDK、130 项离线检查、同包隔离 Web 组合 / headless 原生挂载；Node ^24.22.3 或 >=26.13.1 |
 
 2026-10-30 三个发布 SDK profile 均完成干净安装、frozen install、构建、类型、129 项检查与实际包校验。开发依赖固定 alpha.2，重新解析锁文件避免混入旧 SDK；peer 与 engines 保留 rc.3 并显式追加 rc.4 / alpha.2。共享清单、CI 精确源码 SHA、引擎与开发依赖由兼容一致性门禁核对。
 
@@ -147,13 +156,20 @@ rc.5 只调整思考展示，TokenFree 不消费变更的 Slot；本轮无业务
 
 这不补充真实账号或自然 50% 压缩验收，不改变 npm 0.2.0 的 rc.3 支持范围。
 
-## main 安装（2026-12-17）
+## main 安装（2026-12-18）
 
 使用新增兼容需安装 Git main；旧 npm 0.2.0 仍按 README 搭配原 rc.3。默认固定 0.3.0-rc.3，需要 Node ^24.22.3 或 >=26.13.1。
 
 ```sh
 npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-tokenfree#main
 npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
+```
+
+使用已验证的 npm `next` 候选版时，固定两条命令中的版本。
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile web add github:yuezengwu/dsh-tokenfree#main
+npx @deepseek-ai/dsh@0.3.0-rc.4 --profile web
 ```
 
 DSH 0.3.0-rc.2 继续作为回退版本。

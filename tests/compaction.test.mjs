@@ -145,7 +145,7 @@ test('official 50 percent triggers real native checkpoint, summarizes precise pr
     assert.ok(JSON.stringify(exact).includes('OLD_FACT'))
     const instruction = exact.messages.at(-1).content[0].text
     const checkpointPromptVersions = [
-      '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3',
+      '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4',
     ]
     assert.match(instruction, checkpointPromptVersions.includes(compactionSdk.version)
       ? /CONTEXT CHECKPOINT COMPACTION[\s\S]*do not call any tool/
