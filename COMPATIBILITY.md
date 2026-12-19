@@ -1,8 +1,12 @@
 # DSH 兼容与验证边界
 
-核对日期：2026-12-18。npm 发布版 `dsh-tokenfree@0.2.0` 及 GitHub v0.2.0 仍仅支持原 DSH `0.2.1-rc.3`。新增兼容属于 Git main，未发布新版本或标签。
+核对日期：2026-12-19。npm 发布版 `dsh-tokenfree@0.2.0` 及 GitHub v0.2.0 仍仅支持原 DSH `0.2.1-rc.3`。新增兼容属于 Git main，未发布新版本或标签。
 
-## 当前渠道与兼容验证（2026-12-18）
+## 当前渠道与兼容验证（2026-12-19）
+
+CLI npm `latest` 升至已通过 2026-12-18 验收的 `0.3.0-rc.4`，与 `next` 一致，`alpha` 为 `0.3.0-alpha.1`。store 独立为 `latest=0.1.2-alpha.2`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。主分支默认安装改用 `0.3.0-rc.4`，保留 `0.3.0-rc.3` 回退。运行时证据日期仍为 2026-12-18。
+
+## 历史渠道与兼容验证（2026-12-18）
 
 CLI npm 独立为 `latest=0.3.0-rc.3`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。store 独立为 `latest=0.1.2-alpha.2`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。 官方 tag 固定源码 `22a53e17f6b4c38096bfa655da76c46f2f9887b3`，保留此前 17 个宿主。开发 SDK 为 0.3.0-rc.4，搭配 Cordis 4.2.1 与 Loader、Group、Include 1.2.1。将 SDK 的 session projection cache 开发依赖固定到同版，避免 pnpm 自动选取旧 alpha peer。默认安装保留 `0.3.0-rc.3`，两个候选版本均需要 Node `^24.22.3 || >=26.13.1`。[官方发布](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)
 
@@ -156,20 +160,20 @@ rc.5 只调整思考展示，TokenFree 不消费变更的 Slot；本轮无业务
 
 这不补充真实账号或自然 50% 压缩验收，不改变 npm 0.2.0 的 rc.3 支持范围。
 
-## main 安装（2026-12-18）
+## main 安装（2026-12-19）
 
-使用新增兼容需安装 Git main；旧 npm 0.2.0 仍按 README 搭配原 rc.3。默认固定 0.3.0-rc.3，需要 Node ^24.22.3 或 >=26.13.1。
-
-```sh
-npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-tokenfree#main
-npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
-```
-
-使用已验证的 npm `next` 候选版时，固定两条命令中的版本。
+使用新增兼容需安装 Git main；旧 npm 0.2.0 仍按 README 搭配原 rc.3。默认固定 0.3.0-rc.4，需要 Node ^24.22.3 或 >=26.13.1。
 
 ```sh
 npx @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile web add github:yuezengwu/dsh-tokenfree#main
 npx @deepseek-ai/dsh@0.3.0-rc.4 --profile web
+```
+
+DSH 0.3.0-rc.3 继续作为同一 Node.js 范围内的回退版本。
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-tokenfree#main
+npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
 ```
 
 DSH 0.3.0-rc.2 继续作为回退版本。
